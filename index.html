@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gincana Sabor, Curiosidade & Música!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --azul:#004F80;
+  --verde:#95C23D;
+  --amarelo:#FDC300;
+  --laranja:#F39313;
+  --cinza:#686867;
+}
+
+body{
+  font-family:'Montserrat',system-ui,sans-serif;
+  background:linear-gradient(160deg,#f4f8fb 0%,#eaf3e0 100%);
+  color:var(--azul);
+  min-height:100dvh;
+  padding:0 0 32px;
+}
+
+header{background:#fff;display:flex;flex-direction:column;align-items:center}
+.arte-topo{width:60%;max-width:280px;display:block;margin:10px auto 0}
+.titulo-evento{
+  background:var(--azul);color:var(--verde);
+  font-size:19px;font-weight:900;text-align:center;
+  letter-spacing:.4px;line-height:1.4;padding:10px 16px;width:100%;margin-top:8px;
+}
+#conn{
+  background:var(--azul);color:rgba(255,255,255,.6);
+  font-size:11px;text-align:center;padding:4px 0;width:100%;margin:0;
+}
+
+main{padding:16px 16px 0}
+section{display:none}
+section.ativo{display:block}
+
+button{
+  font-family:inherit;font-weight:700;border:0;
+  border-radius:12px;padding:11px 16px;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+h2{font-size:16px;font-weight:900;margin:16px 0 8px;color:var(--azul);text-transform:uppercase;letter-spacing:.5px}
+
+.chip{padding:9px 18px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid #ccc;background:#fff;cursor:pointer;color:var(--azul)}
+.chip.sel{background:var(--azul);color:#fff;border-color:var(--azul)}
+.flex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.dcard{background:#fff;border:2px solid #ddd;border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.dcard strong{display:block;font-size:17px;font-weight:900;color:var(--amarelo);margin-bottom:4px}
+.dcard span{font-size:13px;color:var(--cinza);font-weight:600}
+.dcard:active{border-color:var(--azul);background:#eaf3fb}
+
+.dupla-row{background:#fff;border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;margin-bottom:8px;border-left:5px solid var(--verde)}
+.dupla-num{font-size:20px;font-weight:900;color:var(--amarelo);min-width:26px}
+.dupla-nomes{flex:1;font-weight:700;color:var(--azul)}
+.dupla-nomes em{font-style:normal;background:#f0f8e8;border-radius:999px;padding:3px 10px;margin:2px;display:inline-block;font-size:13px;color:var(--azul)}
+.dupla-del{background:none;color:#c00;font-size:18px;padding:4px 8px;border-radius:8px;font-weight:700}
+
+.btn-juiz-wrap{background:var(--azul);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:16px;cursor:pointer;border:0;width:100%;text-align:left}
+.btn-juiz-wrap span{color:#fff;font-size:16px;font-weight:900;line-height:1.2}
+.btn-juiz-wrap small{display:block;color:var(--amarelo);font-size:12px;font-weight:600}
+
+.tabs{display:flex;gap:0;margin-bottom:16px;border-radius:12px;overflow:hidden;border:2px solid var(--azul)}
+.tab{flex:1;padding:10px;background:#fff;text-align:center;font-weight:700;font-size:13px;cursor:pointer;border:0;border-radius:0;color:var(--azul)}
+.tab.ativo{background:var(--azul);color:#fff}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.pill{font-weight:800;padding:6px 14px;border-radius:999px;color:#fff;background:#c23a3a;font-size:13px}
+.pill.lib{background:#2e7d32}
+
+.btn-vd{background:var(--verde);color:#fff}
+.btn-ci{background:#e0e0e0;color:var(--cinza)}
+.btn-dk{background:var(--azul);color:#fff}
+.btn-sm{font-size:13px;padding:8px 12px}
+.btn-bl{background:var(--azul);color:#fff}
+
+.aviso{font-size:13px;color:#c00;min-height:18px;margin:4px 0}
+
+#buzzer{
+  display:block;width:100%;min-height:46vh;border-radius:24px;border:0;
+  font-size:26px;font-weight:900;line-height:1.3;padding:24px;text-align:left;
+  transition:background .15s,transform .08s;font-family:inherit;
+}
+#buzzer:active{transform:scale(.98)}
+#buzzer small{display:block;font-size:14px;font-weight:600;margin-top:8px;opacity:.85}
+.ag{background:#e0e0e0;color:var(--cinza)}
+.lib-btn{background:var(--verde);color:#fff}
+.ok{background:var(--azul);color:#fff}
+
+ol{background:#fff;border-radius:12px;padding:11px 11px 11px 30px;margin:6px 0;line-height:2.4}
+ol li{font-weight:700;color:var(--azul)}
+ol li:first-child{color:var(--laranja)}
+
+#trocar{font-size:12px;color:var(--cinza);margin-top:8px;display:inline-block;cursor:pointer;text-decoration:underline}
+.faixa{height:5px;background:linear-gradient(90deg,var(--verde),var(--amarelo),var(--laranja))}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="arte-topo" src="arte.png" alt="FAIR Ingredients — Confraternização 2026">
+  <div class="titulo-evento">🍕 Gincana Sabor, Curiosidades &amp; Música!</div>
+  <p id="conn">Conectando…</p>
+</header>
+<div class="faixa"></div>
+
+<main>
+
+<!-- MODAL PIN -->
+<div id="modal-pin" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:20px;padding:28px 24px;width:88%;max-width:320px;text-align:center">
+    <p style="font-weight:900;font-size:17px;color:var(--azul);margin-bottom:6px">🔐 PIN do juiz</p>
+    <p style="font-size:13px;color:var(--cinza);margin-bottom:16px">Digite o código para acessar o painel</p>
+    <input id="pin-input" type="password" inputmode="numeric" maxlength="6"
+      style="width:100%;font-size:28px;font-weight:900;text-align:center;border:2px solid #ddd;border-radius:12px;padding:12px;letter-spacing:8px;outline:none;font-family:inherit">
+    <p id="pin-erro" style="color:#c00;font-size:13px;min-height:18px;margin:8px 0"></p>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button onclick="fecharPin()" style="flex:1;background:#e0e0e0;color:var(--cinza);border-radius:12px;padding:12px;font-weight:700;border:0;font-family:inherit;font-size:15px">Cancelar</button>
+      <button onclick="confirmarPin()" style="flex:1;background:var(--azul);color:#fff;border-radius:12px;padding:12px;font-weight:700;border:0;font-family:inherit;font-size:15px">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TELA INICIAL -->
+<section id="s-inicio" class="ativo">
+  <h2 style="margin-top:16px">Quem é você?</h2>
+  <p style="color:var(--cinza);font-size:13px;margin-bottom:14px">Cada aparelho representa uma dupla.</p>
+  <button class="btn-juiz-wrap" id="btn-juiz">
+    <span style="font-size:28px">🎙️</span>
+    <span>Sou o juiz<small>Painel de controle da gincana</small></span>
+  </button>
+  <h2>Escolha sua dupla</h2>
+  <p id="aviso-duplas" style="color:var(--cinza);font-size:13px;padding:12px;background:#fff;border-radius:12px">
+    ⏳ Aguardando o juiz montar as duplas…
+  </p>
+  <div class="grade" id="grade-duplas"></div>
+</section>
+
+<!-- JOGADOR -->
+<section id="s-jogador">
+  <p id="info-j" style="font-size:16px;font-weight:700;margin:12px 0;color:var(--azul)"></p>
+  <button id="buzzer" class="ag"><span id="bz-txt">Aguarde</span><small id="bz-sub"></small></button>
+  <span id="trocar">Não somos nós — trocar dupla</span>
+  <h2>Ordem de toque</h2>
+  <ol id="ordem-j"></ol>
+</section>
+
+<!-- JUIZ -->
+<section id="s-juiz">
+  <div class="tabs" style="margin-top:14px">
+    <button class="tab ativo" id="tab-duplas" onclick="showTab('duplas')">🏆 Duplas</button>
+    <button class="tab" id="tab-rodada" onclick="showTab('rodada')">▶ Rodada</button>
+  </div>
+  <div id="pane-duplas">
+    <p style="font-size:13px;color:var(--cinza);margin-bottom:10px">Toque em 2 nomes → <strong>Formar dupla</strong></p>
+    <div class="flex" id="pool"></div>
+    <p class="aviso" id="aviso-pool"></p>
+    <div id="duplas-feitas"></div>
+    <div class="row">
+      <button class="btn-bl" id="btn-formar">＋ Formar dupla</button>
+      <button class="btn-ci btn-sm" id="btn-limpar-sel">✕ Limpar</button>
+      <button class="btn-dk btn-sm" id="btn-reset-duplas">↺ Recomeçar</button>
+    </div>
+  </div>
+  <div id="pane-rodada" style="display:none">
+    <div class="row">
+      <span class="pill" id="pill">Travado</span>
+      <button class="btn-vd" id="btn-lib">▶ Liberar</button>
+      <button class="btn-ci" id="btn-trav">⏸ Travar</button>
+      <button class="btn-dk" id="btn-reset-rodada">↺ Nova rodada</button>
+    </div>
+    <h2>Ordem de toque</h2>
+    <ol id="ordem-j2"></ol>
+  </div>
+  <p style="margin-top:16px"><button class="btn-ci btn-sm" id="btn-sair">Sair do painel do juiz</button></p>
+</section>
+
+</main>
+
+<!-- Firebase Realtime Database SDK -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.1/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.1/firebase-database-compat.min.js"></script>
+
+<script>
+// ── Firebase config ──
+firebase.initializeApp({
+  databaseURL: 'https://gincana-fair-default-rtdb.firebaseio.com'
+});
+const fbdb = firebase.database();
+
+// ── App ──
+const $=id=>document.getElementById(id);
+const LS='copa-bz8';
+const NOMES=['Elisa','Estefâni','Heloína','Flávia','Graciele','Jaqueline','Rafaela','Wilson'];
+
+let papel=-2;
+// tab = ID único desta aba/dispositivo, persiste em sessionStorage
+let tab;
+try{tab=sessionStorage.getItem('gf-tab')}catch(_){}
+if(!tab){tab='t'+Math.random().toString(36).slice(2,8);try{sessionStorage.setItem('gf-tab',tab)}catch(_){}}
+
+let duplas=[],open=false,rodada=1,ordem=[];
+let selPool=new Set();
+
+// refs Firebase
+const refEstado = fbdb.ref('estado');   // {lista, open, rodada}
+const refToques = fbdb.ref('toques');   // {r1_0: {who,ts}, r1_1: ...}
+const refPapeis = fbdb.ref('papeis');   // {tab: papel} — persiste papel por dispositivo
+
+// ── Tabs ──
+window.showTab=function(t){
+  $('pane-duplas').style.display=t==='duplas'?'block':'none';
+  $('pane-rodada').style.display=t==='rodada'?'block':'none';
+  $('tab-duplas').className='tab'+(t==='duplas'?' ativo':'');
+  $('tab-rodada').className='tab'+(t==='rodada'?' ativo':'');
+};
+
+// ── Telas ──
+const setTela=id=>{['s-inicio','s-jogador','s-juiz'].forEach(s=>$(s).className=s===id?'ativo':'')};
+
+function mostrarPin(){
+  $('pin-input').value='';$('pin-erro').textContent='';
+  $('modal-pin').style.display='flex';
+  setTimeout(()=>$('pin-input').focus(),100);
+}
+window.fecharPin=()=>{$('modal-pin').style.display='none'};
+window.confirmarPin=()=>{
+  if($('pin-input').value==='2026'){
+    $('modal-pin').style.display='none';
+    salvarPapel(-1);render();
+  }else{
+    $('pin-erro').textContent='PIN incorreto.';
+    $('pin-input').value='';$('pin-input').focus();
+  }
+};
+$('pin-input').addEventListener('keydown',e=>{if(e.key==='Enter')window.confirmarPin()});
+
+function salvarPapel(p){
+  papel=p;
+  refPapeis.child(tab).set(p).catch(()=>{});
+}
+function limparPapel(){
+  papel=-2;
+  refPapeis.child(tab).remove().catch(()=>{});
+}
+
+$('btn-juiz').onclick=()=>mostrarPin();
+$('btn-sair').onclick=()=>{limparPapel();render()};
+$('trocar').onclick=()=>{limparPapel();render()};
+
+// ── Render grade de duplas ──
+function renderGradeDuplas(){
+  const grade=$('grade-duplas'),aviso=$('aviso-duplas');
+  grade.innerHTML='';
+  if(!duplas.length){aviso.style.display='block';return}
+  aviso.style.display='none';
+  duplas.forEach((d,i)=>{
+    const card=document.createElement('button');
+    card.className='dcard';
+    card.innerHTML=`<strong>Dupla ${i+1}</strong><span>${NOMES[d.a]} &amp; ${NOMES[d.b]}</span>`;
+    card.onclick=()=>{salvarPapel(i);render()};
+    grade.appendChild(card);
+  });
+}
+
+function usados(){return new Set(duplas.flatMap(d=>[d.a,d.b]))}
+
+function renderPool(){
+  const p=$('pool');p.innerHTML='';
+  const us=usados();
+  NOMES.forEach((n,k)=>{
+    if(us.has(k))return;
+    const c=document.createElement('button');
+    c.className='chip'+(selPool.has(k)?' sel':'');
+    c.textContent=n;
+    c.onclick=()=>{
+      if(selPool.has(k)){selPool.delete(k)}
+      else{if(selPool.size>=2){$('aviso-pool').textContent='Selecione apenas 2 nomes.';return}selPool.add(k)}
+      $('aviso-pool').textContent='';renderPool();
+    };
+    p.appendChild(c);
+  });
+  if(!p.children.length)p.innerHTML='<span style="color:var(--cinza);font-size:13px">Todos em dupla ✓</span>';
+}
+
+function renderDuplasFeitas(){
+  const el=$('duplas-feitas');el.innerHTML='';
+  duplas.forEach((d,i)=>{
+    const row=document.createElement('div');row.className='dupla-row';
+    row.innerHTML=`<div class="dupla-num">${i+1}</div>
+      <div class="dupla-nomes"><em>${NOMES[d.a]}</em> &amp; <em>${NOMES[d.b]}</em></div>
+      <button class="dupla-del" data-i="${i}">✕</button>`;
+    row.querySelector('.dupla-del').onclick=()=>{
+      const nova=[...duplas];nova.splice(i,1);salvarEstado(nova,open,rodada);
+    };
+    el.appendChild(row);
+  });
+}
+
+// ── Render ordem ──
+function renderOrdem(olId){
+  const ol=$(olId);ol.innerHTML='';
+  if(!ordem.length){
+    const li=document.createElement('li');
+    li.style.cssText='font-weight:400;color:#aaa';
+    li.textContent='Ninguém tocou ainda.';
+    ol.appendChild(li);return;
+  }
+  ordem.forEach(d=>{
+    const dup=duplas[d],li=document.createElement('li');
+    li.textContent=dup?`Dupla ${d+1} — ${NOMES[dup.a]} & ${NOMES[dup.b]}`:`Dupla ${d+1}`;
+    ol.appendChild(li);
+  });
+}
+
+// ── Render principal ──
+function render(){
+  if(papel===-2){setTela('s-inicio');renderGradeDuplas();return}
+  if(papel===-1){
+    setTela('s-juiz');
+    $('pill').textContent=open?'Liberado':'Travado';
+    $('pill').className='pill'+(open?' lib':'');
+    renderPool();renderDuplasFeitas();renderOrdem('ordem-j2');return;
+  }
+  setTela('s-jogador');
+  const dup=duplas[papel];
+  const nomeDup=dup?`${NOMES[dup.a]} & ${NOMES[dup.b]}`:`Dupla ${papel+1}`;
+  const primeiro=ordem[0];
+  let txt,sub,cls;
+  if(primeiro!=null&&primeiro===papel){cls='ok';txt='Vocês foram os 1ºs! 🏆';sub='Respondam!'}
+  else if(open){cls='lib-btn';txt='Toquem! 🔔';sub='Liberado — sejam os primeiros!'}
+  else{cls='ag';txt='Aguarde…';sub='O juiz ainda não liberou.'}
+  $('buzzer').className=cls;$('bz-txt').textContent=txt;$('bz-sub').textContent=sub;
+  if(open&&ordem.length){
+    const pd=duplas[ordem[0]];
+    $('info-j').textContent=(pd?`${NOMES[pd.a]} & ${NOMES[pd.b]}`:`Dupla ${ordem[0]+1}`)+' tocou primeiro!';
+  }else if(open){
+    $('info-j').textContent=`Dupla ${papel+1} (${nomeDup}) — toquem!`;
+  }else{
+    $('info-j').textContent=`Dupla ${papel+1}: ${nomeDup}`;
+  }
+  renderOrdem('ordem-j');
+}
+
+// ── Salvar estado no Firebase ──
+function salvarEstado(lista,o,r){
+  refEstado.set({lista,open:o,rodada:r,ts:Date.now()}).catch(()=>{});
+}
+
+// ── Juiz: liberar / travar ──
+$('btn-lib').onclick=()=>{open=true;render();salvarEstado(duplas,true,rodada)};
+$('btn-trav').onclick=()=>{open=false;render();salvarEstado(duplas,false,rodada)};
+
+// ── Juiz: formar dupla ──
+$('btn-formar').onclick=()=>{
+  if(selPool.size!==2){$('aviso-pool').textContent='Selecione exatamente 2 nomes.';return}
+  if(duplas.length>=4){$('aviso-pool').textContent='Máximo de 4 duplas.';return}
+  const [a,b]=[...selPool];selPool.clear();
+  salvarEstado([...duplas,{a,b}],open,rodada);
+};
+$('btn-limpar-sel').onclick=()=>{selPool.clear();$('aviso-pool').textContent='';renderPool()};
+$('btn-reset-duplas').onclick=()=>{selPool.clear();salvarEstado([],open,rodada)};
+
+// ── Juiz: nova rodada ──
+$('btn-reset-rodada').onclick=()=>{
+  // apaga toques desta rodada
+  const chave='r'+rodada;
+  refToques.once('value',snap=>{
+    const data=snap.val()||{};
+    const updates={};
+    [0,1,2,3].forEach(i=>{if(data[chave+'_'+i]!==undefined)updates[chave+'_'+i]=null});
+    if(Object.keys(updates).length)refToques.update(updates).catch(()=>{});
+  });
+  rodada++;ordem=[];open=false;render();
+  salvarEstado(duplas,false,rodada);
+};
+
+// ── Buzzer: toque do jogador ──
+// Escreve em toques/r1_0 — Firebase Realtime DB, sem restrição de permissão (modo teste)
+$('buzzer').addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  if(papel<0||!open)return;
+  try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}
+  const chave='r'+rodada+'_'+papel;
+  // só registra se ainda não tocou nesta rodada
+  refToques.child(chave).once('value',snap=>{
+    if(!snap.exists()){
+      refToques.child(chave).set({who:papel,ts:Date.now(),tab});
+    }
+  });
+});
+
+// ── Listeners Firebase ──
+
+// Estado (duplas + open + rodada) — todos escutam
+refEstado.on('value',snap=>{
+  const d=snap.val();
+  if(!d){duplas=[];render();return;}
+  duplas=Array.isArray(d.lista)?d.lista:[];
+  // jogadores recebem open/rodada do Firebase
+  if(papel>=0){
+    open=!!d.open;
+    rodada=d.rodada||1;
+  }
+  // só limpa papel se era jogador válido e sua dupla foi removida
+  if(papel>=0&&papel>=duplas.length)limparPapel();
+  render();
+});
+
+// Toques — todos escutam, filtra pela rodada atual
+refToques.on('value',snap=>{
+  const data=snap.val()||{};
+  const chaveBase='r'+rodada+'_';
+  const arr=[];
+  [0,1,2,3].forEach(i=>{
+    const v=data[chaveBase+i];
+    if(v)arr.push(v);
+  });
+  arr.sort((a,b)=>a.ts-b.ts);
+  ordem=arr.map(t=>t.who);
+  render();
+});
+
+// Restaura papel deste dispositivo do Firebase (funciona mesmo sem localStorage)
+refPapeis.child(tab).once('value', snap=>{
+  if(snap.exists()){
+    papel = +snap.val();
+  }
+  $('conn').textContent='✓ Conectado — ao vivo';
+  render();
+});
+</script>
+</body>
+</html>
